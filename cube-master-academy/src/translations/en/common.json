@@ -1,0 +1,2 @@
+{ "title": "Learn and master the cube", "soon": "Coming in Phase {{phase}}", "back": "Back to home", "language": "Language", "dark": "Dark mode", "light": "Light mode",
+  "nav": { "home": "Home", "learn": "Learn", "simulator": "3D Cube", "solver": "Solver", "algorithms": "Algorithms", "timer": "Timer", "practice": "Practice", "statistics": "Statistics", "progress": "Progress", "settings": "Settings" } }

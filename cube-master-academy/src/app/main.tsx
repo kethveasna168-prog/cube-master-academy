@@ -1,0 +1,34 @@
+import { StrictMode, useEffect } from 'react'
+import { createRoot } from 'react-dom/client'
+import { HashRouter, Route, Routes } from 'react-router'
+import i18n from './i18n'
+import './index.css'
+import { sections } from './sections'
+import Layout from '../layouts/Layout'
+import { ComingSoon, Dashboard, Settings } from '../pages/Pages'
+import { useSettings } from '../storage/settings'
+
+function App() {
+  const { lang, theme } = useSettings()
+  useEffect(() => {
+    i18n.changeLanguage(lang)
+    document.documentElement.lang = lang
+    document.documentElement.dataset.theme = theme
+  }, [lang, theme])
+  return (
+    <HashRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Dashboard />} />
+          <Route path="settings" element={<Settings />} />
+          {sections.map(([id, phase]) => (
+            <Route key={id} path={id} element={<ComingSoon id={id} phase={phase} />} />
+          ))}
+          <Route path="*" element={<Dashboard />} />
+        </Route>
+      </Routes>
+    </HashRouter>
+  )
+}
+
+createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)

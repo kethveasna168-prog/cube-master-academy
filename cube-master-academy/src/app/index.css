@@ -1,0 +1,7 @@
+@import "tailwindcss";
+:root { --bg:#eef1f6; --card:#fff; --ink:#172033; --line:#cfd6e4; --accent:#0051ba; color-scheme:light }
+:root[data-theme="dark"] { --bg:#141b2b; --card:#1e273b; --ink:#eef1f6; --line:#34405c; --accent:#ffd500; color-scheme:dark }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:'Kantumruy Pro','Khmer OS',system-ui,sans-serif; line-height:1.8 }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px }
+.active { color:var(--accent); font-weight:700; box-shadow:inset 0 -3px var(--accent) }
+:focus-visible { outline:3px solid var(--accent); outline-offset:2px }
