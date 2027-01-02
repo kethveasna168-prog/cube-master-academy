@@ -23,7 +23,7 @@ export function Dashboard() {
           <li key={id}>
             <Link to={`/${id}`} className="card block p-4">
               <b>{t(`nav.${id}`)}</b>
-              <div className="text-sm opacity-70">{t('soon', { phase })}</div>
+              <div className="text-sm opacity-70">{id === 'simulator' ? t('ready') : t('soon', { phase })}</div>
             </Link>
           </li>
         ))}

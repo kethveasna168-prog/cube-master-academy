@@ -1,4 +1,4 @@
-import { StrictMode, useEffect } from 'react'
+import { lazy, StrictMode, Suspense, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { HashRouter, Route, Routes } from 'react-router'
 import i18n from './i18n'
@@ -7,6 +7,8 @@ import { sections } from './sections'
 import Layout from '../layouts/Layout'
 import { ComingSoon, Dashboard, Settings } from '../pages/Pages'
 import { useSettings } from '../storage/settings'
+
+const Simulator = lazy(() => import('../features/simulator/Simulator'))
 
 function App() {
   const { lang, theme } = useSettings()
@@ -21,7 +23,8 @@ function App() {
         <Route element={<Layout />}>
           <Route index element={<Dashboard />} />
           <Route path="settings" element={<Settings />} />
-          {sections.map(([id, phase]) => (
+          <Route path="simulator" element={<Suspense fallback="…"><Simulator /></Suspense>} />
+          {sections.filter(([id]) => id !== 'simulator').map(([id, phase]) => (
             <Route key={id} path={id} element={<ComingSoon id={id} phase={phase} />} />
           ))}
           <Route path="*" element={<Dashboard />} />

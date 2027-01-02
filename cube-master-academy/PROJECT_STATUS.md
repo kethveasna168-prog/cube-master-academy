@@ -1,5 +1,5 @@
 # PROJECT STATUS
-Phase បច្ចុប្បន្ន៖ 2 (សរសេររួច, រង់ចាំ test លើ Vercel)
+Phase បច្ចុប្បន្ន៖ 3 (សរសេររួច, រង់ចាំ test លើ Vercel)
 
 ## រួចរាល់
 - Phase 1: deploy លើ Vercel, ប្ដូរភាសាដំណើរការ
@@ -18,3 +18,8 @@ Phase បច្ចុប្បន្ន៖ 2 (សរសេររួច, រង�
 
 ## បន្ទាប់
 Phase 3: engine 2x2/3x3 និង 3D simulator
+
+## Phase 3 (រង់ចាំ test)
+- Cube 3D 2x2/3x3: បង្វិល, zoom, animation, undo/redo, scramble, playback
+- មិនទាន់ build/សាកក្នុង browser
+- បន្ទាប់៖ Phase 4 solver

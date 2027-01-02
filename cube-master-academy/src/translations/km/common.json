@@ -1,2 +1,33 @@
-{ "title": "រៀន និងស្ទាត់ជំនាញ Cube", "soon": "នឹងមាននៅ Phase {{phase}}", "back": "ត្រឡប់ទៅទំព័រដើម", "language": "ភាសា", "dark": "ផ្ទៃងងឹត", "light": "ផ្ទៃភ្លឺ",
-  "nav": { "home": "ទំព័រដើម", "learn": "មេរៀន", "simulator": "Cube 3D", "solver": "ដោះស្រាយ", "algorithms": "បណ្ណាល័យ Algorithm", "timer": "នាឡិកាវាស់ពេល", "practice": "ហ្វឹកហាត់", "statistics": "ស្ថិតិ", "progress": "វឌ្ឍនភាព", "settings": "ការកំណត់" } }
+{
+  "title": "រៀន និងស្ទាត់ជំនាញ Cube",
+  "soon": "នឹងមាននៅ Phase {{phase}}",
+  "back": "ត្រឡប់ទៅទំព័រដើម",
+  "language": "ភាសា",
+  "dark": "ផ្ទៃងងឹត",
+  "light": "ផ្ទៃភ្លឺ",
+  "nav": {
+    "home": "ទំព័រដើម",
+    "learn": "មេរៀន",
+    "simulator": "Cube 3D",
+    "solver": "ដោះស្រាយ",
+    "algorithms": "បណ្ណាល័យ Algorithm",
+    "timer": "នាឡិកាវាស់ពេល",
+    "practice": "ហ្វឹកហាត់",
+    "statistics": "ស្ថិតិ",
+    "progress": "វឌ្ឍនភាព",
+    "settings": "ការកំណត់"
+  },
+  "ready": "ប្រើបានហើយ",
+  "sim": {
+    "scramble": "ច្របល់",
+    "undo": "ថយក្រោយ",
+    "redo": "ធ្វើឡើងវិញ",
+    "reset": "ចាប់ផ្ដើមឡើងវិញ",
+    "play": "លេង",
+    "pause": "ផ្អាក",
+    "resume": "បន្ត",
+    "step": "មួយជំហាន",
+    "stop": "បញ្ឈប់",
+    "speed": "ល្បឿន"
+  }
+}

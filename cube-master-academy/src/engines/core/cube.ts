@@ -7,7 +7,7 @@ type Vec = [number, number, number]
 const order: Face[] = ['U', 'R', 'F', 'D', 'L', 'B']
 
 // ទីតាំង sticker នីមួយៗ (មើលមុខចំពីមុខ ពីលើ-ឆ្វេង ទៅក្រោម-ស្តាំ)
-function stickers(n: number): Vec[] {
+export function stickers(n: number): Vec[] {
   const at: Record<Face, (a: number, b: number) => Vec> = {
     U: (r, c) => [c, n, r], R: (r, c) => [n, -r, -c], F: (r, c) => [c, -r, n],
     D: (r, c) => [c, -n, -r], L: (r, c) => [-n, -r, c], B: (r, c) => [-c, -r, -n],
@@ -72,3 +72,6 @@ export function scramble(n: number, length = n === 2 ? 11 : 20 * (n - 2), random
   }
   return result.join(' ')
 }
+
+/** ស្រទាប់របស់កូអរដោនេ (1 = ខាងវិជ្ជមាននៃអ័ក្ស) */
+export const layerOf = (coord: number, n: number) => (n - 1 - Math.max(1 - n, Math.min(n - 1, coord))) / 2 + 1
