@@ -1,21 +1,20 @@
 # PROJECT STATUS
-Phase បច្ចុប្បន្ន៖ 1 (សរសេរ code រួច, រង់ចាំ test លើ computer)
+Phase បច្ចុប្បន្ន៖ 2 (សរសេររួច, រង់ចាំ test លើ Vercel)
 
-## បានសរសេរ
-ទំព័រដើម, ម៉ឺនុយ, ភាសា km/en, theme, ការកំណត់, រក្សាទុកការកំណត់
+## រួចរាល់
+- Phase 1: deploy លើ Vercel, ប្ដូរភាសាដំណើរការ
+
+## Phase 2
+- notation (face, wide, slice, rotation), move engine 2x2–7x7, isSolved, scramble (random-move), test
 
 ## លទ្ធផល test
-- ពិនិត្យ syntax TypeScript និង key ភាសា៖ ជាប់
-- npm install / npm test / npm run build៖ មិនទាន់ run
+- មើល Vercel Build Logs
 
-## Puzzle ដែលគាំទ្រ
-គ្មានទេ (ចាប់ពី Phase 3–4)
+## Puzzle ដែលដោះស្រាយបាន
+គ្មានទេ (solver 2x2/3x3 នៅ Phase 4)
 
 ## មិនទាន់មាន
-Engine, 3D, solver, មេរៀន, timer, PWA
-
-## Dependencies
-React, React Router, Zustand, i18next, Tailwind, Vite, Vitest, TypeScript
+3D, solver, ការពិនិត្យ state មិនអាចកើត, មេរៀន, timer, PWA
 
 ## បន្ទាប់
-Phase 2: notation, move engine, test
+Phase 3: engine 2x2/3x3 និង 3D simulator
