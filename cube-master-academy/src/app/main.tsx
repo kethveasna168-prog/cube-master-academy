@@ -12,6 +12,8 @@ const Simulator = lazy(() => import('../features/simulator/Simulator'))
 
 const Solver = lazy(() => import('../features/solver/Solver'))
 
+const Puzzles = lazy(() => import('../features/puzzles/Puzzles'))
+
 function App() {
   const { lang, theme } = useSettings()
   useEffect(() => {
@@ -25,6 +27,7 @@ function App() {
         <Route element={<Layout />}>
           <Route index element={<Dashboard />} />
           <Route path="settings" element={<Settings />} />
+          <Route path="puzzles" element={<Suspense fallback="…"><Puzzles /></Suspense>} />
           <Route path="solver" element={<Suspense fallback="…"><Solver /></Suspense>} />
           <Route path="simulator" element={<Suspense fallback="…"><Simulator /></Suspense>} />
           {sections.filter(([id]) => id !== 'simulator' && id !== 'solver').map(([id, phase]) => (

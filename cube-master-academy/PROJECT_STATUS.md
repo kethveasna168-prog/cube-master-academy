@@ -1,5 +1,5 @@
 # PROJECT STATUS
-Phase បច្ចុប្បន្ន៖ 6 (សរសេររួច, រង់ចាំ test លើ Vercel)
+Phase បច្ចុប្បន្ន៖ 7 (សរសេររួច, រង់ចាំ test លើ Vercel)
 
 ## រួចរាល់
 - Phase 1: deploy លើ Vercel, ប្ដូរភាសាដំណើរការ
@@ -39,3 +39,8 @@ Phase 3: engine 2x2/3x3 និង 3D simulator
 - 6x6, 7x7: 3D និង solver
 - បញ្ចូលពណ៌ជាមុខ 3D ម្តងមួយ (មិនទាន់សាកក្នុង browser)
 - បន្ទាប់៖ Phase 7 (Pyraminx, Skewb)
+
+## Phase 7 (រង់ចាំ test លើ Vercel)
+- Pyraminx, Skewb: 3D, ដាក់ពណ៌, solver (UI មិនទាន់សាកក្នុង browser)
+- បញ្ចូល Cube: ប្រអប់ទាំងអស់ចាប់ផ្ដើមពណ៌ប្រផេះ
+- បន្ទាប់៖ Phase 8 (Megaminx, Mirror)

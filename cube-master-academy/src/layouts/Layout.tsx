@@ -6,7 +6,7 @@ import { useSettings } from '../storage/settings'
 export default function Layout() {
   const { t } = useTranslation()
   const { lang, theme, setLang, toggleTheme } = useSettings()
-  const ids = ['home', ...sections.map(([id]) => id), 'settings']
+  const ids = ['home', 'puzzles', ...sections.map(([id]) => id), 'settings']
   return (
     <div className="mx-auto max-w-4xl px-4 pb-10">
       <header className="flex flex-wrap items-center gap-2 py-3">

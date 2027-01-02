@@ -15,7 +15,8 @@
     "practice": "Practice",
     "statistics": "Statistics",
     "progress": "Progress",
-    "settings": "Settings"
+    "settings": "Settings",
+    "puzzles": "Pyraminx · Skewb"
   },
   "ready": "Ready to use",
   "sim": {
@@ -31,7 +32,7 @@
     "speed": "Speed"
   },
   "solver": {
-    "help": "Pick a color, then tap squares. Hold the cube with the named color on top",
+    "help": "Pick a color, then tap squares. Keep one orientation for all faces (even cubes: white top, green front)",
     "solve": "Solve",
     "working": "Solving…",
     "invalid": "This cube is impossible. Check the colors again",
@@ -47,5 +48,18 @@
     "D": "Yellow",
     "L": "Orange",
     "B": "Blue"
+  },
+  "side": {
+    "U": "Top",
+    "R": "Right",
+    "F": "Front",
+    "D": "Bottom",
+    "L": "Left",
+    "B": "Back"
+  },
+  "poly": {
+    "blank": "Blank",
+    "pyraminx": "Drag to rotate, tap to paint. Standard hold: green in front, yellow below",
+    "skewb": "Drag to rotate, tap a sticker to paint"
   }
 }

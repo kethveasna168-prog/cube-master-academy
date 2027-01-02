@@ -9,8 +9,7 @@ import FaceEditor from './FaceEditor'
 const faces: Face[] = ['U', 'R', 'F', 'D', 'L', 'B']
 const order: Face[] = ['F', 'R', 'B', 'L', 'U', 'D']
 const above: Record<Face, Face> = { F: 'U', R: 'U', B: 'U', L: 'U', U: 'B', D: 'F' }
-const empty = (n: number): (Face | null)[] =>
-  solved(n).map((f, i) => (n % 2 === 1 && i % (n * n) === (n * n - 1) / 2 ? f : null))
+const empty = (n: number): (Face | null)[] => Array<Face | null>(6 * n * n).fill(null)
 
 export default function Solver() {
   const { t } = useTranslation()
@@ -27,7 +26,12 @@ export default function Solver() {
   useEffect(() => stop, [])
 
   const move = (step: number) => setFace(order[(order.indexOf(face) + step + 6) % 6])
-  const isCenter = (i: number) => n % 2 === 1 && i % (n * n) === (n * n - 1) / 2
+  // Cube 3x3/5x5/7x7៖ កណ្ដាលមុខនីមួយៗ កំណត់ថាពណ៌ណាជារបស់មុខណា ដូច្នេះកាន់ទិសណាក៏បាន
+  const centerOf = (f: Face) => (n % 2 === 1 ? input['URFDLB'.indexOf(f) * n * n + (n * n - 1) / 2] : f)
+  const normalized = () => {
+    const map = new Map(faces.map((f) => [centerOf(f), f]))
+    return input.map((c) => map.get(c) ?? c) as State
+  }
   const edit = (next: readonly (Face | null)[], size = n) => { stop(); setN(size); setInput([...next]); setSolution(null); setStatus('') }
   const run = () => {
     setStatus('solver.working')
@@ -40,7 +44,7 @@ export default function Solver() {
       setSolution(tokens(result))
       setStatus('')
     }
-    worker.current.postMessage(input)
+    worker.current.postMessage(normalized())
   }
   const button = (label: string, onClick: () => void, disabled = false) => (
     <button className="card px-3 py-2 disabled:opacity-40" onClick={onClick} disabled={disabled}>{label}</button>
@@ -56,9 +60,9 @@ export default function Solver() {
         ))}
       </div>
       <p>{t('solver.help')}</p>
-      <p className="text-center font-bold">{t('solver.face')} {order.indexOf(face) + 1}/6: {t(`color.${face}`)} · {t('solver.top')}: {t(`color.${above[face]}`)}</p>
+      <p className="text-center font-bold">{t('solver.face')} {order.indexOf(face) + 1}/6: {t(`side.${face}`)}{centerOf(above[face]) && ` · ${t('solver.top')}: ${t(`color.${centerOf(above[face])}`)}`}</p>
       <div className="card h-80 sm:h-96">
-        <FaceEditor n={n} input={input} face={face} onPaint={(at) => { if (!isCenter(at)) edit(input.map((v, k) => (k === at ? color : v))) }} />
+        <FaceEditor n={n} input={input} face={face} onPaint={(at) => edit(input.map((v, k) => (k === at ? color : v)))} />
       </div>
       <div className="flex justify-center gap-2">
         {faces.map((f) => (
