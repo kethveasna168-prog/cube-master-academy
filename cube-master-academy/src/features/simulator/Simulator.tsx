@@ -16,7 +16,7 @@ export default function Simulator() {
   return (
     <section className="grid gap-3">
       <div className="flex gap-2">
-        {[2, 3, 4, 5].map((n) => (
+        {[2, 3, 4, 5, 6, 7].map((n) => (
           <button key={n} className={`card px-4 py-2 ${s.n === n ? 'active' : ''}`} onClick={() => send({ type: 'reset', n })}>{n}x{n}</button>
         ))}
       </div>

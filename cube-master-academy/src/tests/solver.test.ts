@@ -25,7 +25,7 @@ test('impossible cubes are rejected', () => {
   expect(() => solve(painted)).toThrow()
 }, 120000)
 
-test.each([4, 5])('%ix random scrambles are solved', (n) => {
+test.each([4, 5, 6, 7])('%ix random scrambles are solved', (n) => {
   for (let i = 0; i < 5; i++) {
     const cube = apply(solved(n), scramble(n, 60))
     expect(isSolved(apply(cube, solve(cube)))).toBe(true)

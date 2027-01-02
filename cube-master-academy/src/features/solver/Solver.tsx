@@ -4,15 +4,20 @@ import { apply, scramble, solved, type State } from '../../engines/core/cube'
 import { tokens, type Face } from '../../engines/core/notation'
 import Cube3D, { colors } from '../simulator/Cube3D'
 import { reduce, start } from '../simulator/session'
+import FaceEditor from './FaceEditor'
 
 const faces: Face[] = ['U', 'R', 'F', 'D', 'L', 'B']
-const place: Record<Face, string> = { U: '1 / 2', L: '2 / 1', F: '2 / 2', R: '2 / 3', B: '2 / 4', D: '3 / 2' }
+const order: Face[] = ['F', 'R', 'B', 'L', 'U', 'D']
+const above: Record<Face, Face> = { F: 'U', R: 'U', B: 'U', L: 'U', U: 'B', D: 'F' }
+const empty = (n: number): (Face | null)[] =>
+  solved(n).map((f, i) => (n % 2 === 1 && i % (n * n) === (n * n - 1) / 2 ? f : null))
 
 export default function Solver() {
   const { t } = useTranslation()
   const [n, setN] = useState(3)
-  const [input, setInput] = useState<State>(solved(3))
+  const [input, setInput] = useState<(Face | null)[]>(() => empty(3))
   const [color, setColor] = useState<Face>('U')
+  const [face, setFace] = useState<Face>('F')
   const [solution, setSolution] = useState<string[] | null>(null)
   const [status, setStatus] = useState('')
   const [speed, setSpeed] = useState(4)
@@ -21,7 +26,9 @@ export default function Solver() {
   const stop = () => { worker.current?.terminate(); worker.current = null }
   useEffect(() => stop, [])
 
-  const edit = (next: State, size = n) => { stop(); setN(size); setInput(next); setSolution(null); setStatus('') }
+  const move = (step: number) => setFace(order[(order.indexOf(face) + step + 6) % 6])
+  const isCenter = (i: number) => n % 2 === 1 && i % (n * n) === (n * n - 1) / 2
+  const edit = (next: readonly (Face | null)[], size = n) => { stop(); setN(size); setInput([...next]); setSolution(null); setStatus('') }
   const run = () => {
     setStatus('solver.working')
     worker.current ??= new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })
@@ -29,7 +36,7 @@ export default function Solver() {
     worker.current.onmessage = (e: MessageEvent<{ solution?: string }>) => {
       const result = e.data.solution
       if (result === undefined) return setStatus('solver.invalid')
-      send({ type: 'load', cube: input })
+      send({ type: 'load', cube: input as State })
       setSolution(tokens(result))
       setStatus('')
     }
@@ -43,36 +50,32 @@ export default function Solver() {
 
   return (
     <section className="grid gap-3">
-      <div className="flex gap-2">
-        {[2, 3, 4, 5].map((size) => (
-          <button key={size} className={`card px-4 py-2 ${n === size ? 'active' : ''}`} onClick={() => edit(solved(size), size)}>{size}x{size}</button>
+      <div className="flex flex-wrap gap-2">
+        {[2, 3, 4, 5, 6, 7].map((size) => (
+          <button key={size} className={`card px-4 py-2 ${n === size ? 'active' : ''}`} onClick={() => edit(empty(size), size)}>{size}x{size}</button>
         ))}
       </div>
       <p>{t('solver.help')}</p>
-      <div className="flex gap-2">
+      <p className="text-center font-bold">{t('solver.face')} {order.indexOf(face) + 1}/6: {t(`color.${face}`)} · {t('solver.top')}: {t(`color.${above[face]}`)}</p>
+      <div className="card h-80 sm:h-96">
+        <FaceEditor n={n} input={input} face={face} onPaint={(at) => { if (!isCenter(at)) edit(input.map((v, k) => (k === at ? color : v))) }} />
+      </div>
+      <div className="flex justify-center gap-2">
         {faces.map((f) => (
-          <button key={f} aria-label={f} aria-pressed={color === f} onClick={() => setColor(f)}
-            className="size-10 rounded-md border-2" style={{ background: colors[f], borderColor: color === f ? 'var(--ink)' : 'var(--line)' }}>
-            {input.filter((c) => c === f).length}
+          <button key={f} aria-label={t(`color.${f}`)} aria-pressed={color === f} onClick={() => setColor(f)}
+            className="size-12 rounded-full border-4 text-black" style={{ background: colors[f], borderColor: color === f ? 'var(--accent)' : 'var(--line)' }}>
+            <span className="rounded bg-white/80 px-1 text-xs">{input.filter((c) => c === f).length}</span>
           </button>
         ))}
       </div>
-      <div className="grid max-w-md grid-cols-4 gap-2">
-        {faces.map((face, fi) => (
-          <div key={face} className="grid gap-0.5" style={{ gridArea: place[face], gridTemplateColumns: `repeat(${n}, 1fr)` }}>
-            {input.slice(fi * n * n, (fi + 1) * n * n).map((c, i) => {
-              const at = fi * n * n + i
-              const center = n % 2 === 1 && i === (n * n - 1) / 2
-              return <button key={at} aria-label={`${face}${i + 1}`} disabled={center} className="aspect-square rounded-sm border border-black"
-                style={{ background: colors[c] }} onClick={() => edit(input.map((v, k) => (k === at ? color : v)))} />
-            })}
-          </div>
-        ))}
+      <div className="flex justify-center gap-2">
+        {button(t('solver.prev'), () => move(-1))}
+        {button(t('solver.next'), () => move(1))}
       </div>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap justify-center gap-2">
         {button(t('sim.scramble'), () => edit(apply(solved(n), scramble(n))))}
-        {button(t('sim.reset'), () => edit(solved(n)))}
-        {button(t('solver.solve'), run, status === 'solver.working')}
+        {button(t('sim.reset'), () => edit(empty(n)))}
+        {button(t('solver.solve'), run, status === 'solver.working' || input.includes(null))}
       </div>
       {status && <p role="status">{t(status)}</p>}
       {solution && (

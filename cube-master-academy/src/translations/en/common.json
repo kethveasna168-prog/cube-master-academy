@@ -31,11 +31,21 @@
     "speed": "Speed"
   },
   "solver": {
-    "help": "Pick a color, then tap squares to enter your cube (white on top, green in front)",
+    "help": "Pick a color, then tap squares. Hold the cube with the named color on top",
     "solve": "Solve",
     "working": "Solving…",
     "invalid": "This cube is impossible. Check the colors again",
     "prev": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "face": "Face",
+    "top": "Top edge"
+  },
+  "color": {
+    "U": "White",
+    "R": "Red",
+    "F": "Green",
+    "D": "Yellow",
+    "L": "Orange",
+    "B": "Blue"
   }
 }

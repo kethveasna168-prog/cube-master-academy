@@ -1,4 +1,4 @@
-// Solver 4x4/5x5: ១) កែ parity ២) ជ្រុង និងគែមកណ្ដាល ដោយ solver 3x3 ៣) គែមចំហៀង និង center ដោយ commutator (វិល ៣ ដុំ)
+// Solver 4x4–7x7: ១) កែ parity ២) ជ្រុង និងគែមកណ្ដាល ដោយ solver 3x3 ៣) គែមចំហៀង និង center ដោយ commutator (វិល ៣ ដុំ)
 import { apply, solved, stickers, type State } from '../core/cube'
 import { invertAlg, tokens } from '../core/notation'
 import { solve3 } from './three'
@@ -88,9 +88,13 @@ export function solveBig(state: State, n: number): string {
     const want = o.pos.map((i) => id(home, o, i)).sort().join()
     if (o.pos.map((i) => id(state, o, i)).sort().join() !== want) throw new Error('invalid')
   }
-  const wings = orbits.find((o) => o.wing)!
-  const order = wings.pos.map((i) => wings.pos.findIndex((j) => id(home, wings, j) === id(cube, wings, i)))
-  if (order.reduce((sum, v, i) => sum + order.slice(i + 1).filter((w) => w < v).length, 0) % 2) run(['2R'])
+  // parity នៃគែមចំហៀងនីមួយៗ៖ វិល slice ខាងក្នុងដែលប្ដូរ parity របស់វា
+  const odd = (s: State, o: Orbit) => {
+    const order = o.pos.map((i) => o.pos.findIndex((j) => id(home, o, j) === id(s, o, i)))
+    return order.reduce((sum, v, i) => sum + order.slice(i + 1).filter((w) => w < v).length, 0) % 2 === 1
+  }
+  for (const o of orbits.filter((o) => o.wing))
+    for (let d = 2; d <= n / 2 && odd(cube, o); d++) if (!odd(apply(cube, `${d}R`), o)) run([`${d}R`])
 
   // Cube 3x3 តំណាង៖ ជ្រុង (និងគែមកណ្ដាលរបស់ 5x5)
   const where = new Map(points.map((p, i) => [p.join(), i]))
