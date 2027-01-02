@@ -29,5 +29,13 @@
     "step": "Step",
     "stop": "Stop",
     "speed": "Speed"
+  },
+  "solver": {
+    "help": "Pick a color, then tap squares to enter your cube (white on top, green in front)",
+    "solve": "Solve",
+    "working": "Solving…",
+    "invalid": "This cube is impossible. Check the colors again",
+    "prev": "Previous",
+    "next": "Next"
   }
 }

@@ -4,7 +4,7 @@ import { invertAlg, parseMove, tokens } from '../../engines/core/notation'
 type Step = { move: string; kind: 'play' | 'undo' | 'redo' }
 export type Session = { n: number; cube: State; queue: Step[]; done: string[]; undone: string[]; paused: boolean; step: boolean; count: number; error: string }
 export type Action =
-  | { type: 'reset'; n?: number } | { type: 'scramble'; alg: string } | { type: 'play'; alg: string }
+  | { type: 'load'; cube: State } | { type: 'reset'; n?: number } | { type: 'scramble'; alg: string } | { type: 'play'; alg: string }
   | { type: 'undo' } | { type: 'redo' } | { type: 'commit' } | { type: 'pause' } | { type: 'step' } | { type: 'stop' }
 
 export const start = (n: number): Session =>
@@ -12,6 +12,7 @@ export const start = (n: number): Session =>
 
 export function reduce(s: Session, a: Action): Session {
   switch (a.type) {
+    case 'load': return { ...start(Math.sqrt(a.cube.length / 6)), cube: a.cube, count: s.count + 1 }
     case 'reset': return start(a.n ?? s.n)
     case 'scramble': return { ...start(s.n), cube: apply(solved(s.n), a.alg) }
     case 'play': {

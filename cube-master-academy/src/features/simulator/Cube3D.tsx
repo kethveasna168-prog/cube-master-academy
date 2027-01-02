@@ -5,7 +5,7 @@ import type { Group } from 'three'
 import { layerOf, stickers, type State } from '../../engines/core/cube'
 import { parseMove } from '../../engines/core/notation'
 
-const colors = { U: '#ffffff', R: '#c41e3a', F: '#009e60', D: '#ffd500', L: '#ff5800', B: '#0051ba' }
+export const colors = { U: '#ffffff', R: '#c41e3a', F: '#009e60', D: '#ffd500', L: '#ff5800', B: '#0051ba' }
 type Props = { n: number; cube: State; move?: string; running: boolean; speed: number; id: number; onDone: () => void }
 
 function Turning({ axis, angle, running, speed, onDone, children }: {

@@ -10,6 +10,8 @@ import { useSettings } from '../storage/settings'
 
 const Simulator = lazy(() => import('../features/simulator/Simulator'))
 
+const Solver = lazy(() => import('../features/solver/Solver'))
+
 function App() {
   const { lang, theme } = useSettings()
   useEffect(() => {
@@ -23,8 +25,9 @@ function App() {
         <Route element={<Layout />}>
           <Route index element={<Dashboard />} />
           <Route path="settings" element={<Settings />} />
+          <Route path="solver" element={<Suspense fallback="…"><Solver /></Suspense>} />
           <Route path="simulator" element={<Suspense fallback="…"><Simulator /></Suspense>} />
-          {sections.filter(([id]) => id !== 'simulator').map(([id, phase]) => (
+          {sections.filter(([id]) => id !== 'simulator' && id !== 'solver').map(([id, phase]) => (
             <Route key={id} path={id} element={<ComingSoon id={id} phase={phase} />} />
           ))}
           <Route path="*" element={<Dashboard />} />
