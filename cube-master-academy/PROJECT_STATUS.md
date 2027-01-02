@@ -1,5 +1,5 @@
 # PROJECT STATUS
-Phase បច្ចុប្បន្ន៖ 4 (សរសេររួច, រង់ចាំ test លើ Vercel)
+Phase បច្ចុប្បន្ន៖ 5 (សរសេររួច, រង់ចាំ test លើ Vercel)
 
 ## រួចរាល់
 - Phase 1: deploy លើ Vercel, ប្ដូរភាសាដំណើរការ
@@ -29,3 +29,8 @@ Phase 3: engine 2x2/3x3 និង 3D simulator
 - Solver 3x3 (two-phase សរសេរផ្ទាល់) និង 2x2 (ខ្លីបំផុត), បញ្ចូលពណ៌, ពិនិត្យ Cube, animation
 - មិនទាន់សាក UI ក្នុង browser
 - បន្ទាប់៖ Phase 5 (4x4, 5x5)
+
+## Phase 5 (រង់ចាំ test លើ Vercel)
+- 4x4, 5x5: 3D និង solver (parity + solver 3x3 + commutator)។ ចម្លើយវែង ហើយមិនមែនវិធី reduction សម្រាប់រៀន
+- មិនទាន់សាក UI ក្នុង browser
+- បន្ទាប់៖ Phase 6 (6x6, 7x7)

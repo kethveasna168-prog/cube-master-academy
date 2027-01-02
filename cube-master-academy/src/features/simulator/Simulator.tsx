@@ -16,7 +16,7 @@ export default function Simulator() {
   return (
     <section className="grid gap-3">
       <div className="flex gap-2">
-        {[2, 3].map((n) => (
+        {[2, 3, 4, 5].map((n) => (
           <button key={n} className={`card px-4 py-2 ${s.n === n ? 'active' : ''}`} onClick={() => send({ type: 'reset', n })}>{n}x{n}</button>
         ))}
       </div>
@@ -25,7 +25,7 @@ export default function Simulator() {
           running={!s.paused || s.step} speed={speed} onDone={() => send({ type: 'commit' })} />
       </div>
       <div className="flex flex-wrap gap-2">
-        {['U', 'D', 'R', 'L', 'F', 'B'].flatMap((f) => [f, `${f}'`]).map((m) => button(m, () => send({ type: 'play', alg: m }), busy))}
+        {['U', 'D', 'R', 'L', 'F', 'B'].flatMap((f) => (s.n > 3 ? [f, `${f}'`, `${f}w`, `${f}w'`] : [f, `${f}'`])).map((m) => button(m, () => send({ type: 'play', alg: m }), busy))}
       </div>
       <div className="flex flex-wrap gap-2">
         {button(t('sim.scramble'), () => send({ type: 'scramble', alg: scramble(s.n) }))}

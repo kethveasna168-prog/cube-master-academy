@@ -15,6 +15,7 @@ export default function Solver() {
   const [color, setColor] = useState<Face>('U')
   const [solution, setSolution] = useState<string[] | null>(null)
   const [status, setStatus] = useState('')
+  const [speed, setSpeed] = useState(4)
   const [s, send] = useReducer(reduce, 3, start)
   const worker = useRef<Worker | null>(null)
   const stop = () => { worker.current?.terminate(); worker.current = null }
@@ -43,7 +44,7 @@ export default function Solver() {
   return (
     <section className="grid gap-3">
       <div className="flex gap-2">
-        {[2, 3].map((size) => (
+        {[2, 3, 4, 5].map((size) => (
           <button key={size} className={`card px-4 py-2 ${n === size ? 'active' : ''}`} onClick={() => edit(solved(size), size)}>{size}x{size}</button>
         ))}
       </div>
@@ -61,7 +62,7 @@ export default function Solver() {
           <div key={face} className="grid gap-0.5" style={{ gridArea: place[face], gridTemplateColumns: `repeat(${n}, 1fr)` }}>
             {input.slice(fi * n * n, (fi + 1) * n * n).map((c, i) => {
               const at = fi * n * n + i
-              const center = n === 3 && i === 4
+              const center = n % 2 === 1 && i === (n * n - 1) / 2
               return <button key={at} aria-label={`${face}${i + 1}`} disabled={center} className="aspect-square rounded-sm border border-black"
                 style={{ background: colors[c] }} onClick={() => edit(input.map((v, k) => (k === at ? color : v)))} />
             })}
@@ -77,11 +78,12 @@ export default function Solver() {
       {solution && (
         <>
           <div className="card h-80 touch-none">
-            <Cube3D key={n} n={n} cube={s.cube} move={s.queue[0]?.move} id={s.count} running speed={2.5} onDone={() => send({ type: 'commit' })} />
+            <Cube3D key={n} n={n} cube={s.cube} move={s.queue[0]?.move} id={s.count} running speed={speed} onDone={() => send({ type: 'commit' })} />
           </div>
           <p>{index} / {solution.length}</p>
+          <label>{t('sim.speed')} <input type="range" min={1} max={20} value={speed} onChange={(e) => setSpeed(Number(e.target.value))} /></label>
           <p className="flex flex-wrap gap-2 font-mono">
-            {solution.map((m, i) => <span key={i} className={i === index ? 'active' : ''}>{m}</span>)}
+            {solution.slice(Math.max(0, index - 10), index + 30).map((m, i) => <span key={i} className={i === Math.min(index, 10) ? 'active' : ''}>{m}</span>)}
           </p>
           <div className="flex flex-wrap gap-2">
             {button(t('solver.prev'), () => send({ type: 'undo' }), busy || index === 0)}
